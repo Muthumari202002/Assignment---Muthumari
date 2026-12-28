@@ -1,0 +1,28 @@
+name: Node Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  node:
+    runs-on: node-runner
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup NodeJs & Npm
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Run the application
+        run: |
+          node app.js &
+          sleep 5
+          curl http://localhost:8080
+          curl http://localhost:8080/health
+          pkill -f "node app.js"
+          
