@@ -44,11 +44,11 @@ jobs:
       - name: Create .env files
         run: |
           if [[ "${{ github.event.inputs.environment }}" == "development" ]]; then
-            echo "PORT=${{ vars.DEVPORT }} >> .env.development
-            echo "APP=${{ secrets.DEVAPP }} >> .env.development
+            echo "PORT=${{ vars.DEVPORT }}" >> .env.development
+            echo "APP=${{ secrets.DEVAPP }}" >> .env.development
           else
-            echo "PORT=${{ vars.PRODPORT }} >> .env.production
-            echo "APP=${{ secrets.PRODAPP }} >> .env.production
+            echo "PORT=${{ vars.PRODPORT }}" >> .env.production
+            echo "APP=${{ secrets.PRODAPP }}" >> .env.production
           fi
           
       - name: Run the application
