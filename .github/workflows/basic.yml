@@ -1,0 +1,16 @@
+name: Basic Pipeline
+
+on: 
+  push:
+    branches: ["feature/Izathahamed"]
+    
+  # pull_request:
+  #   branches: ["feature/Izathahamed"]
+  # workflow_dispatch: 
+jobs:
+  basic:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run a Basic Pipeline
+        run: echo "This is my first github pipeline"
