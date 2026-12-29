@@ -23,5 +23,5 @@ jobs:
             -Dsonar.token=${{ secrets.SONAR_TOKEN }}
             -Dsonar.qualitygate.wait=true
 
-      - name: Pipeline Failure
-        run: exit 1
+      # - name: Pipeline Failure
+      #   run: exit 1
