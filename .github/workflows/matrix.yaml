@@ -1,0 +1,47 @@
+name: Matrix Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Choose the environment to run the application"
+        required: true
+        default: "development"
+        type: choice
+        options:
+          - development
+          - production
+      port:
+        description: "Choose the port"
+        required: true
+        default: "8080"
+        type: choice
+        options:
+          - 8080
+          - 5000
+
+jobs:
+  node:
+    runs-on: node-runner
+    strategy:
+      matrix:
+        node-version: [24, 26]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup NodeJs & Npm
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run the application
+        run: |
+          node app.js ${{ github.event.inputs.environment }} &
+          sleep 5
+          curl http://localhost:${{ github.event.inputs.port }}
+          curl http://localhost:${{ github.event.inputs.port }}/health
+          pkill -f "node app.js"
