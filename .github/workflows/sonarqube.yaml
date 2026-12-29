@@ -22,3 +22,6 @@ jobs:
             -Dsonar.host.url=${{ vars.SONAR_HOST_URL }}
             -Dsonar.token=${{ secrets.SONAR_TOKEN }}
             -Dsonar.qualitygate.wait=true
+
+      - name: Pipeline Failure
+        run: exit 1
