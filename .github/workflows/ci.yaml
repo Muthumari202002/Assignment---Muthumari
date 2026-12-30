@@ -28,7 +28,7 @@ jobs:
 
   dockerci:
     runs-on: node-runner
-    if: github.event_name == 'push' || github.event_name == 'workflow dispatch'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     
     steps:
       - name: Checkout code
