@@ -25,9 +25,11 @@ runs:
           password: ${{ inputs.password }}
 
       - name: Build Docker Image
+        shell: bash
         run: docker build -f ${{ inputs.dockerfilename }} -t dockerimage .
 
       - name: Tag and Push Docker Image
+        shell: bash
         run: |
           SHORT_SHA=${GITHUB_SHA::7}
           docker tag dockerimage ${{ inputs.username }}/${{ inputs.dockerhubreponame }}:$SHORT_SHA
