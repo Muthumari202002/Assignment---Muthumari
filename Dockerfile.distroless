@@ -8,8 +8,6 @@ WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY app.js ./
 COPY package.json ./
-RUN addgroup
 EXPOSE 8080
-USER appuser
-ENTRYPOINT ["node"]
+USER 65532
 CMD ["app.js", "development"]
