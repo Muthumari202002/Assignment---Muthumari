@@ -1,0 +1,44 @@
+name: CI Pipeline with Actions
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  sonarqube:
+    runs-on: node-runner
+    if: github.event_name == 'pull_request'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: SonarQube Analysis
+        uses: SonarSource/sonarqube-scan-action@v9
+        with:
+          args: >
+            -Dsonar.projectKey=NodeApplication
+            -Dsonar.sources=.
+            -Dsonar.host.url=${{ vars.SONAR_HOST_URL }}
+            -Dsonar.token=${{ secrets.SONAR_TOKEN }}
+            -Dsonar.qualitygate.wait=true
+
+  dockerci:
+    runs-on: node-runner
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    environment: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: DockerHub Login, Build and Push Image
+        uses: karthipv-07/Revamp10/.github/actions/dockerci@main
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+          dockerfilename: Dockerfile.distroless
+          dockerhubreponame: nodeapp10
