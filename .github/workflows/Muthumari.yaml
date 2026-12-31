@@ -1,0 +1,33 @@
+name: Muthumari
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sonarqube:
+    if: github.event_name == 'pull_request'
+    runs-on: node-runner
+    steps:
+      - uses: actions/checkout@v7
+      - uses: SonarSource/sonarqube-scan-action@v9
+        with:
+          args: >
+            -Dsonar.projectKey=NodeApplication
+            -Dsonar.sources=.
+            -Dsonar.host.url=${{ vars.SONAR_HOST_URL }}
+            -Dsonar.token=${{ secrets.SONAR_TOKEN }}
+            -Dsonar.qualitygate.wait=true
+
+  dockerci:
+    if: github.event_name == 'push'
+    runs-on: node-runner
+    environment: prod
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/dockerci
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+          dockerfilename: Dockerfile.distroless
+          dockerhubreponame: nodeapp10
