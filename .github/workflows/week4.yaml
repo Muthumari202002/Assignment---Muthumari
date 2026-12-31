@@ -1,0 +1,35 @@
+name: Week4 Assignment
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sonarqube:
+    if: github.event_name == 'pull_request'
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: SonarSource/sonarqube-scan-action@v9
+        with:
+          args: >
+            -Dsonar.projectKey=NodeApplication
+            -Dsonar.sources=.
+            -Dsonar.host.url=${{ vars.SONAR_HOST_URL }}
+            -Dsonar.token=${{ secrets.SONAR_TOKEN }}
+            -Dsonar.qualitygate.wait=true
+
+  dockerci:
+    if: github.event_name == 'push'
+    runs-on: self-hosted
+    environment: prod
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/dockerci
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+          dockerfilename: Dockerfile.distroless
+          dockerhubreponame: nodeapp10
